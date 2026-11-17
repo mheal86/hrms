@@ -33,9 +33,13 @@ export class Navbar implements OnInit {
   }
 
   toggleTheme() {
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
     this.isDarkMode = !this.isDarkMode;
     localStorage.setItem('theme', this.isDarkMode ? 'dark' : 'light');
     this.applyTheme();
+    void root.offsetHeight;
+    requestAnimationFrame(() => root.classList.remove('theme-switching'));
     window.dispatchEvent(new Event('themeChanged'));
   }
 

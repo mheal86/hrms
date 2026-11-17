@@ -22,7 +22,7 @@ import { MenuItem } from 'primeng/api';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 import { LanguageService } from '../../../core/services/language.service';
-import { getInitials } from '../../../core/utils/employee-utils';
+import { getInitials, formatLocalDate } from '../../../core/utils/employee-utils';
 import { ExportService } from '../../../core/services/export.service';
 import { Dialog } from 'primeng/dialog';
 import { ProgressBar } from 'primeng/progressbar';
@@ -369,7 +369,8 @@ export class EmployeeList implements OnInit, OnDestroy {
     ]);
 
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const fileName = `Danh_sach_nhan_vien_${timestamp}`;
+    const prefix = this.languageService.currentLang() === 'vi' ? 'Danh_sach_nhan_vien' : 'Employees_List';
+    const fileName = `${prefix}_${timestamp}`;
 
     if (format === 'excel') {
       try {
@@ -779,8 +780,8 @@ export class EmployeeList implements OnInit, OnDestroy {
             phone: phoneVal,
             address: addressVal,
             gender: genderVal,
-            dob: dobVal ? (dobVal instanceof Date ? dobVal.toISOString().slice(0, 10) : String(dobVal)) : '',
-            hireDate: hireDateVal ? (hireDateVal instanceof Date ? hireDateVal.toISOString().slice(0, 10) : String(hireDateVal)) : '',
+            dob: dobVal ? (dobVal instanceof Date ? formatLocalDate(dobVal) : String(dobVal)) : '',
+            hireDate: hireDateVal ? (hireDateVal instanceof Date ? formatLocalDate(hireDateVal) : String(hireDateVal)) : '',
             department: departmentVal,
             position: positionVal,
             status: statusVal,

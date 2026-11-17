@@ -1,5 +1,5 @@
-<nav class="navbar app-navbar px-4 py-0 d-flex justify-content-between">
-  <div class="d-flex align-items-center gap-3">
+<nav class="navbar app-navbar px-2 px-sm-4 py-0 d-flex justify-content-between flex-nowrap">
+  <div class="d-flex align-items-center gap-2 gap-sm-3 min-w-0">
     <p-button class="d-md-none" icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="sidebarState.toggle()"
       styleClass="hamburger-btn" [ariaLabel]="'NAVBAR.TOGGLE_SIDEBAR' | translate"></p-button>
 
@@ -17,9 +17,9 @@
   </div>
 
   @if (authService.getUser(); as user) {
-  <div class="d-flex align-items-center gap-2">
+  <div class="d-flex align-items-center gap-1 gap-sm-2 flex-shrink-0">
     <!-- Language Switcher Dropdown -->
-    <div class="lang-switcher-wrapper d-none d-sm-flex align-items-center">
+    <div class="lang-switcher-wrapper d-flex align-items-center">
       <p-select [options]="languageService.languages" optionLabel="label" optionValue="code"
         [ngModel]="languageService.currentLang()" (ngModelChange)="onLangChange($event)" styleClass="lang-select"
         [ariaLabel]="'NAVBAR.LANGUAGE' | translate"

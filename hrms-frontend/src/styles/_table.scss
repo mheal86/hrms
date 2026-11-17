@@ -82,7 +82,10 @@
   /* 56px navbar + 32px main padding + 48px filter toolbar + 52px pagination + 16px buffer */
   max-height: calc(100vh - 56px - 32px - 48px - 52px - 16px);
   height: fit-content;
+  width: 100%;
+  overflow-x: auto;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   position: relative;
   border: 1px solid var(--border-color);
   border-radius: $radius-xl;
@@ -110,9 +113,15 @@
 @media (max-width: 767.98px) {
   .list-layout-container .scrollable-table-container {
     max-height: none;
+    overflow-x: auto;
 
-    table {
-      min-width: 680px;
+    .p-datatable-table-container {
+      overflow-x: auto;
+    }
+
+    table,
+    .p-datatable-table {
+      min-width: 760px;
     }
   }
 }

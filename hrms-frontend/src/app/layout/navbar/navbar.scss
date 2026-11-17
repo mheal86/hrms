@@ -18,3 +18,13 @@
   .lang-select .p-select-label { color: var(--text-secondary); font-size: 0.8125rem; padding: 0 8px; display: flex; align-items: center; }
   .lang-select .p-select-dropdown { width: 24px; color: var(--text-muted); }
 }
+
+@media (max-width: 575.98px) {
+  .brand-text { font-size: 0.95rem; }
+  :host ::ng-deep .app-navbar {
+    .p-button { width: 34px; height: 34px; }
+    .lang-select.p-select { height: 32px; min-width: 82px; border-color: var(--border-color); }
+    .lang-select .p-select-label { font-size: 0.75rem; padding: 0 4px 0 6px; }
+    .lang-select .p-select-dropdown { width: 20px; }
+  }
+}

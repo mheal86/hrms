@@ -420,9 +420,8 @@ describe('DepartmentDetail', () => {
 
   it('should decrement age if birth date is later in the year', () => {
     const today = new Date();
-    const birthMonth = (today.getMonth() + 1) % 12;
-    const birthYear = today.getFullYear() - 20;
-    const birthDateStr = `${birthYear}-${String(birthMonth + 1).padStart(2, '0')}-15`;
+    const target = new Date(today.getFullYear() - 20, today.getMonth(), today.getDate() + 1);
+    const birthDateStr = `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, '0')}-${String(target.getDate()).padStart(2, '0')}`;
 
     component.employees.set([{ _id: 'e1', firstName: 'A', lastName: 'B', email: 'a@b.com', status: EmployeeStatus.ACTIVE, dateOfBirth: birthDateStr } as Partial<EmployeeModel> & EmployeeModel]);
     expect(component.averageAge()).toBe(19);

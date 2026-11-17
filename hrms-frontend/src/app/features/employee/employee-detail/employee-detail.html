@@ -132,7 +132,7 @@
                     </div>
                     <div class="info-item">
                       <span class="info-label">{{ 'EMPLOYEE.FIELD_ADDRESS' | translate }}</span>
-                      <span class="info-value">{{ emp.address || '-' }}</span>
+                      <span class="info-value">{{ languageService.getLocalizedAddress(emp.address) || '-' }}</span>
                     </div>
                   </div>
                 </div>

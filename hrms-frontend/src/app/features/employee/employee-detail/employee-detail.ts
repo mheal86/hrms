@@ -15,7 +15,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 import { Auth } from '../../../core/services/auth';
 import { LanguageService } from '../../../core/services/language.service';
-import { getInitials } from '../../../core/utils/employee-utils';
+import { getInitials, formatLocalDate, parseLocalDate } from '../../../core/utils/employee-utils';
 import { SelectOption } from '../../../core/models/select-option-model';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { MenuItem } from 'primeng/api';
@@ -435,7 +435,7 @@ export class EmployeeDetail implements OnInit, OnDestroy {
       firstName: emp.firstName,
       lastName: emp.lastName,
       gender: emp.gender,
-      dateOfBirth: emp.dateOfBirth ? new Date(emp.dateOfBirth) : null,
+      dateOfBirth: parseLocalDate(emp.dateOfBirth),
       phone: emp.phone ?? '',
       address: emp.address ?? '',
     };
@@ -475,7 +475,7 @@ export class EmployeeDetail implements OnInit, OnDestroy {
     const payload: Partial<EmployeeModel> = {
       ...rawValue,
       dateOfBirth: rawValue['dateOfBirth'] instanceof Date
-        ? (rawValue['dateOfBirth'] as Date).toISOString().substring(0, 10)
+        ? formatLocalDate(rawValue['dateOfBirth'] as Date)
         : (rawValue['dateOfBirth'] as string | undefined),
     } as Partial<EmployeeModel>;
 

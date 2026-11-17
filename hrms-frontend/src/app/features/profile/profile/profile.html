@@ -98,7 +98,7 @@
                 </tr>
                 <tr>
                   <td class="fw-bold">{{ 'PROFILE.FIELD_ADDRESS' | translate }}</td>
-                  <td>{{ emp.address || '-' }}</td>
+                  <td>{{ languageService.getLocalizedAddress(emp.address) || '-' }}</td>
                 </tr>
                 @if (emp.status === 'INACTIVE') {
                 <tr>

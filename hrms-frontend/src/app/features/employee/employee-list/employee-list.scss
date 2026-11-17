@@ -86,14 +86,19 @@ $transition-fast: 0.15s ease;
       padding: 10px 10px;
       font-size: 0.8125rem;
     }
-
-    .p-datatable-tbody > tr > td {
-      overflow-wrap: anywhere;
-    }
   }
 }
 
 @media (max-width: 767.98px) {
+  :host ::ng-deep .scrollable-table-container .p-datatable {
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td {
+      white-space: nowrap;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+  }
+
   .search-input-group,
   .filter-select-dept,
   .filter-select-status {

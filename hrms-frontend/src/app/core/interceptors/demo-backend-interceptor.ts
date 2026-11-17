@@ -3,6 +3,7 @@ import { Observable, of, throwError, from } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import * as XLSX from 'xlsx';
 import { EmployeeStatus } from '../models/employee-model';
+import { formatLocalDate, parseLocalDate } from '../utils/employee-utils';
 
 interface DemoDepartment {
   _id: string;
@@ -603,14 +604,20 @@ function handleExcelImport(file: File): Observable<HttpResponse<any>> {
         const firstName = nameParts.length > 1 ? nameParts.slice(0, -1).join(' ') : fullNameVal;
         const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
 
-        const parsedDob = dobVal ? new Date(dobVal as string | number | Date) : null;
-        const dobIso =
-          parsedDob && !isNaN(parsedDob.getTime()) ? parsedDob.toISOString().slice(0, 10) : '1998-01-01';
-        const parsedHire = hireDateVal ? new Date(hireDateVal as string | number | Date) : null;
-        const hireIso =
-          parsedHire && !isNaN(parsedHire.getTime())
-            ? parsedHire.toISOString().slice(0, 10)
-            : new Date().toISOString().slice(0, 10);
+        const parsedDob =
+          dobVal instanceof Date
+            ? dobVal
+            : typeof dobVal === 'string' || typeof dobVal === 'number'
+              ? parseLocalDate(String(dobVal))
+              : null;
+        const dobIso = parsedDob ? formatLocalDate(parsedDob) : '1998-01-01';
+        const parsedHire =
+          hireDateVal instanceof Date
+            ? hireDateVal
+            : typeof hireDateVal === 'string' || typeof hireDateVal === 'number'
+              ? parseLocalDate(String(hireDateVal))
+              : null;
+        const hireIso = parsedHire ? formatLocalDate(parsedHire) : formatLocalDate(new Date());
 
         const nowIso = new Date().toISOString();
         const empId = nextObjectId();
@@ -943,7 +950,7 @@ function handleDemoRequest(
       dateOfBirth: body?.dateOfBirth || '1998-01-01',
       address: body?.address || 'Ho Chi Minh City',
       position: body?.position || 'Nhân viên',
-      hireDate: body?.hireDate || nowIso.slice(0, 10),
+      hireDate: body?.hireDate || formatLocalDate(new Date()),
       status: (body?.status as EmployeeStatus) || EmployeeStatus.ACTIVE,
       department: { _id: deptObj._id, name: deptObj.name },
       createdAt: nowIso,
@@ -1235,7 +1242,11 @@ function handleDemoRequest(
   return new HttpResponse({ status: 200, body: { success: true } });
 }
 
-let forceDemoMode = false;
+function isStaticDemoHost(): boolean {
+  return typeof window !== 'undefined' && /\.github\.io$/i.test(window.location.hostname);
+}
+
+let forceDemoMode = isStaticDemoHost();
 
 export const demoBackendInterceptor: HttpInterceptorFn = (req, next): Observable<any> => {
   if (forceDemoMode && req.url.includes('/api/')) {

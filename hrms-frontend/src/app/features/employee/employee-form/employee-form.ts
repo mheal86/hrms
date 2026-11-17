@@ -20,6 +20,7 @@ import { Checkbox } from 'primeng/checkbox';
 import { InputText } from 'primeng/inputtext';
 import { environment } from '../../../../environments/environment';
 import { validatePhone, validateAddress, validateGmail, setupNumericInputHook } from '../../../core/utils/validators';
+import { formatLocalDate, parseLocalDate } from '../../../core/utils/employee-utils';
 
 @Component({
   selector: 'app-employee-form',
@@ -466,7 +467,7 @@ export class EmployeeForm implements OnInit, OnDestroy {
             email: data.email,
             phone: data.phone,
             gender: data.gender,
-            dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : null,
+            dateOfBirth: parseLocalDate(data.dateOfBirth),
             address: data.address,
             position: data.position,
             department: departmentId,
@@ -536,7 +537,7 @@ export class EmployeeForm implements OnInit, OnDestroy {
     const formValue: Partial<EmployeeModel> = {
       ...rawValue,
       dateOfBirth: rawValue['dateOfBirth'] instanceof Date
-        ? (rawValue['dateOfBirth'] as Date).toISOString().substring(0, 10)
+        ? formatLocalDate(rawValue['dateOfBirth'] as Date)
         : (rawValue['dateOfBirth'] as string | undefined),
     };
 

@@ -83,9 +83,10 @@ describe('Profile', () => {
     mockAuth.getUser.and.returnValue(MOCK_AUTH_USER);
     mockAuth.isAdmin.and.returnValue(true);
 
-    mockLanguageService = jasmine.createSpyObj<LanguageService>('LanguageService', ['getDepartmentName', 'getPositionTranslation']);
+    mockLanguageService = jasmine.createSpyObj<LanguageService>('LanguageService', ['getDepartmentName', 'getPositionTranslation', 'getLocalizedAddress']);
     mockLanguageService.getDepartmentName.and.callFake((name: string) => name);
     mockLanguageService.getPositionTranslation.and.callFake((pos: string) => pos);
+    mockLanguageService.getLocalizedAddress.and.callFake((addr?: string) => addr || '');
 
     // cast using ReturnType to satisfy jasmine.SpyObj wrapper types
     (mockLanguageService as unknown as { currentLang: ReturnType<typeof signal<'vi' | 'en'>> }).currentLang = signal('vi');

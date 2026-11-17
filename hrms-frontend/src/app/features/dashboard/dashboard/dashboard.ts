@@ -122,10 +122,10 @@ export class Dashboard implements OnInit, OnDestroy {
         next: (data) => {
           this.summary.set(data);
           this.updateChart(data);
-          this.animateCountUp(this.displayTotalEmployees, data.totalEmployees);
-          this.animateCountUp(this.displayActiveEmployees, data.activeEmployees);
-          this.animateCountUp(this.displayTotalDepartments, data.totalDepartments);
-          this.animateCountUp(this.displayTotalUsers, data.totalUsers);
+          this.displayTotalEmployees.set(data.totalEmployees);
+          this.displayActiveEmployees.set(data.activeEmployees);
+          this.displayTotalDepartments.set(data.totalDepartments);
+          this.displayTotalUsers.set(data.totalUsers);
         },
         error: (err) => {
           this.errorMessage.set(err.error?.message || this.translate.instant('DEPARTMENT.LOAD_ERROR'));

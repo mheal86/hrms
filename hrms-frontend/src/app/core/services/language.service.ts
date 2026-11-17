@@ -151,4 +151,21 @@ export class LanguageService {
     };
     return mapping[position] || position;
   }
+
+  getLocalizedAddress(address?: string): string {
+    if (!address) return '';
+    if (this.currentLang() !== 'vi') return address;
+    const mapping: Record<string, string> = {
+      'District 1, Ho Chi Minh City': 'Quận 1, TP. Hồ Chí Minh',
+      'District 3, Ho Chi Minh City': 'Quận 3, TP. Hồ Chí Minh',
+      'District 7, Ho Chi Minh City': 'Quận 7, TP. Hồ Chí Minh',
+      'District 10, Ho Chi Minh City': 'Quận 10, TP. Hồ Chí Minh',
+      'Binh Thanh District, Ho Chi Minh City': 'Quận Bình Thạnh, TP. Hồ Chí Minh',
+      'Thu Duc City, Ho Chi Minh City': 'TP. Thủ Đức, TP. Hồ Chí Minh',
+      'Phu Nhuan District, Ho Chi Minh City': 'Quận Phú Nhuận, TP. Hồ Chí Minh',
+      'Tan Binh District, Ho Chi Minh City': 'Quận Tân Bình, TP. Hồ Chí Minh',
+      'Ho Chi Minh City': 'TP. Hồ Chí Minh',
+    };
+    return mapping[address] || address;
+  }
 }
